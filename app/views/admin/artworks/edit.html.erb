@@ -3,10 +3,7 @@
 <h1>Artworks</h1>
 
 <h2>Edit <%= @artwork.title %></h2>
-<%= form_for [:admin, @artwork] do |f| %>
-    <%= render partial: 'form', locals: { f: f } %>
 
-  <%= form_buttons admin_printers_path %>
-<% end %>
+<%= render 'form', artwork: @artwork %>
 
-<%= link_to 'Back', artworks_path %>
+<%= link_to 'Back', admin_artworks_path %>

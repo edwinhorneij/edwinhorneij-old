@@ -1,14 +1,22 @@
-<%= content_tag :div, class: ['form-group'] do %>
-  <%= f.label :title, 'Tile <span class="required">*</span>'.html_safe %>
-  <%= f.text_field :title, required: true, class: 'form-control' %>
-<% end %>
+<%= form_with(model: [:admin, artwork]) do |f| %>
 
-<%= content_tag :div, class: ['form-group'] do %>
-  <%= f.label :creation_date, 'Tile <span class="required">*</span>'.html_safe %>
-  <%= f.text_field :creation_date, required: true, class: 'form-control' %>
-<% end %>
+  <%= content_tag :div, class: ['form-group'] do %>
+    <%= f.label :title, 'Title <span class="required">*</span>'.html_safe %>
+    <%= f.text_field :title, required: true, class: 'form-control' %>
+  <% end %>
 
-<%= content_tag :div, class: ['form-group'] do %>
-  <%= f.label :notes, 'Description' %>
-  <%= f.text_area :notes, rows: 3, required: false, class: 'form-control' %>
+  <%= content_tag :div, class: ['form-group'] do %>
+    <%= f.label :creation_date, 'Creation Date <span class="required">*</span>'.html_safe %>
+    <%= f.text_field :creation_date, required: true, class: 'form-control' %>
+  <% end %>
+
+  <%= content_tag :div, class: ['form-group'] do %>
+    <%= f.label :notes, 'Description' %>
+    <%= f.text_area :notes, rows: 3, required: false, class: 'form-control' %>
+  <% end %>
+
+  <div class="actions">
+    <%= f.submit %>
+  </div>
+
 <% end %>
