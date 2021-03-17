@@ -1,4 +1,6 @@
-<%= form_with(model: [ :admin, image ]) do |form| %>
+<%= form_with(model: [ :admin, artwork, image ]) do |form| %>
+
+  <%= form.hidden_field :artwork_id, value: @artwork.id %>
 
   <% if image.errors.any? %>
     <div id="error_explanation">

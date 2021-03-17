@@ -1,6 +1,6 @@
 <p id="notice"><%= notice %></p>
 
-<h1>Images</h1>
+<h1>Images for <%= @artwork.title %></h1>
 
 <table>
   <thead>
@@ -12,9 +12,11 @@
   <tbody>
     <% @images.each do |image| %>
       <tr>
-
-        <td><%= link_to 'Edit', edit_admin_image_path(image) %></td>
-        <td><%= link_to 'Destroy', admin_image, method: :delete, data: { confirm: 'Are you sure?' } %></td>
+<!--        <td><%#= image_tag(image.image_file.variant(:thumb)) %>-->
+        <td><%= image_tag(image.image_file.variant(resize_to_limit: [150, nil])) %>
+        </td>
+        <td><%= link_to 'Edit', edit_admin_artwork_image_path(@artwork, image) %></td>
+        <td><%= link_to 'Destroy', admin_artwork_image_path(@artwork, image), method: :delete, data: { confirm: 'Are you sure?' } %></td>
       </tr>
     <% end %>
   </tbody>
@@ -22,4 +24,4 @@
 
 <br>
 
-<%= link_to 'New Image', new_admin_image_path %>
+<%= link_to 'New Image', new_admin_artwork_image_path %>

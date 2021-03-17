@@ -6,8 +6,13 @@ Rails.application.routes.draw do
   resources :artworks
 
   namespace :admin do
-    resources :artworks
-    resources :images
+
+    root 'artworks#index'
+
+    resources :artworks do
+      resources :images
+    end
+
   end
 
 
