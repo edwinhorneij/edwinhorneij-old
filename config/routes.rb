@@ -10,7 +10,7 @@ Rails.application.routes.draw do
     root 'artworks#index'
 
     resources :artworks do
-      resources :images
+      resources :artwork_images
     end
 
   end

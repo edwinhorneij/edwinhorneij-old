@@ -1,3 +1,3 @@
 class Artwork < ApplicationRecord
-  has_many :images, inverse_of: :artwork
+  has_many :artwork_images, inverse_of: :artwork
 end

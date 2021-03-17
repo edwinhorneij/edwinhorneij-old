@@ -1,10 +1,10 @@
-<%= form_with(model: [ :admin, artwork, image ]) do |form| %>
+<%= form_with(model: [ :admin, artwork, artwork_image ]) do |form| %>
 
   <%= form.hidden_field :artwork_id, value: @artwork.id %>
 
-  <% if image.errors.any? %>
+  <% if artwork_image.errors.any? %>
     <div id="error_explanation">
-      <h2><%= pluralize(image.errors.count, "error") %> prohibited this image from being saved:</h2>
+      <h2><%= pluralize(artwork_image.errors.count, "error") %> prohibited this image from being saved:</h2>
 
       <ul>
         <% image.errors.each do |error| %>
