@@ -1,5 +1,5 @@
 module Admin
-  class ArtworkImagesController < ApplicationController
+  class ArtworkImagesController < Admin::BaseController
 
     before_action :set_artwork_image, only: %i[edit update destroy]
     before_action :set_artwork, only: %i[index new create edit update]
