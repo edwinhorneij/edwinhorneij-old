@@ -15,6 +15,8 @@ Rails.application.routes.draw do
       resources :artwork_images
     end
 
+    resources :users
+
   end
 
 
