@@ -1,6 +1,19 @@
-<h1>Edit Image</h1>
+<% content_for :header_left do %>
+  <%= content_tag :h1, [
+    link_to('Artwork', admin_artworks_path),
+    link_to(@artwork.title, edit_admin_artwork_path(@artwork)),
+    link_to('Images', admin_artwork_artwork_images_path(@artwork)),
+    @artwork_image.image_file.filename
+  ].join(' / ').html_safe %>
+<% end %>
 
-<%= content_tag :div, class: 'row gx-5' do %>
+<% content_for :header_right do %>
+  <%= link_to 'New Image', new_admin_artwork_artwork_image_path, class: 'btn btn-success' %>
+<% end %>
+
+<%= render partial: 'admin/shared/header' %>
+
+<%= content_tag :div, class: 'row gx-5 pt-5' do %>
   <%= content_tag :div, class: 'col-9' do %>
     <%= render 'form', { artwork: @artwork, artwork_image: @artwork_image } %>
   <% end %>

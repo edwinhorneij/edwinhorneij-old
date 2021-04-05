@@ -1,9 +1,18 @@
-<p id="notice"><%= notice %></p>
+<% content_for :header_left do %>
+  <%= content_tag :h1, [
+    link_to('Artwork', admin_artworks_path),
+      @artwork.title,
+    'Edit'
+  ].join(' / ').html_safe %>
+<% end %>
 
-<h1>Artworks</h1>
-<h2>Edit <%= @artwork.title %></h2>
+<% content_for :header_right do %>
+<%= link_to 'New Artwork', new_admin_artwork_path, class: 'btn btn-success' %>
+<% end %>
 
-<%= content_tag :div, class: 'row gx-5' do %>
+<%= render partial: 'admin/shared/header' %>
+
+<%= content_tag :div, class: 'row gx-5 pt-5' do %>
   <%= content_tag :div, class: 'col-9' do %>
     <%= render 'form', artwork: @artwork %>
   <% end %>
