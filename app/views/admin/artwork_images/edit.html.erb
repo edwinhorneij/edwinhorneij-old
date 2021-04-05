@@ -1,5 +1,11 @@
 <h1>Edit Image</h1>
 
-<%= render 'form', { artwork: @artwork, artwork_image: @artwork_image } %>
+<%= content_tag :div, class: 'row gx-5' do %>
+  <%= content_tag :div, class: 'col-9' do %>
+    <%= render 'form', { artwork: @artwork, artwork_image: @artwork_image } %>
+  <% end %>
 
-<%= link_to 'Back', admin_artwork_artwork_images_path %>
+  <%= content_tag :div, class: 'col-3' do %>
+    <%= render 'admin/artworks/subnav', current: 'images' %>
+  <% end %>
+<% end %>

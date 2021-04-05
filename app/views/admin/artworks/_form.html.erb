@@ -1,22 +1,20 @@
-<%= form_with(model: [:admin, artwork]) do |f| %>
+<%= form_with(model: [:admin, artwork]) do |form| %>
 
-  <%= content_tag :div, class: ['form-group'] do %>
-    <%= f.label :title, 'Title <span class="required">*</span>'.html_safe %>
-    <%= f.text_field :title, required: true, class: 'form-control' %>
+  <%= content_tag :div, class: ['mb-3'] do %>
+    <%= form.label :title, 'Title <span class="required">*</span>'.html_safe, class: 'form-label' %>
+    <%= form.text_field :title, required: true, class: 'form-control' %>
   <% end %>
 
-  <%= content_tag :div, class: ['form-group'] do %>
-    <%= f.label :creation_date, 'Creation Date <span class="required">*</span>'.html_safe %>
-    <%= f.text_field :creation_date, required: true, class: 'form-control' %>
+  <%= content_tag :div, class: ['mb-3'] do %>
+    <%= form.label :creation_date, 'Creation Date <span class="required">*</span>'.html_safe, class: 'form-label' %>
+    <%= form.text_field :creation_date, required: true, class: 'form-control' %>
   <% end %>
 
-  <%= content_tag :div, class: ['form-group'] do %>
-    <%= f.label :notes, 'Description' %>
-    <%= f.text_area :notes, rows: 3, required: false, class: 'form-control' %>
+  <%= content_tag :div, class: ['mb-3'] do %>
+    <%= form.label :notes, 'Description', class: 'form-label' %>
+    <%= form.text_area :notes, rows: 3, required: false, class: 'form-control' %>
   <% end %>
 
-  <div class="actions">
-    <%= f.submit %>
-  </div>
+  <%= render 'admin/shared/form_buttons', form: form, back_link: admin_artworks_path %>
 
 <% end %>

@@ -1,0 +1,4 @@
+<%= content_tag :div, class: ['mb-3'] do %>
+  <%= form.button nil, { class: 'btn btn-success' } %>
+  <%= content_tag :button, 'Cancel', type: 'button', class: 'btn btn-light', onclick: "window.location.href='#{back_link}';" %>
+<% end %>

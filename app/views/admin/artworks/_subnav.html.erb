@@ -1,0 +1,6 @@
+<%= content_tag :div, class: 'list-group pt-3' do %>
+  <%= subnav_item 'Details', edit_admin_artwork_path(@artwork), current == 'details' %>
+  <%= subnav_item 'Images', admin_artwork_artwork_images_path(@artwork), current == 'images' %>
+<!--  <a href="#" class="list-group-item list-group-item-action active" aria-current="true">Details</a>-->
+<!--  <a href="#" class="list-group-item list-group-item-action">Images</a>-->
+<% end %>

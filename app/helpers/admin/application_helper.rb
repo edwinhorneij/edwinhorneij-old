@@ -14,11 +14,19 @@ module Admin
         klasses << 'active'
         aria = { current: 'page' }
       end
-      
+
       content_tag :li, class: 'nav-item' do
         link_to label, path, class: klasses.join(' '), aria: aria
       end
 
+    end
+
+    def subnav_item label, path, current
+      klasses = %w[list-group-item list-group-item-action]
+      if current
+        klasses << 'active'
+      end
+      link_to label, path, class: klasses, aria: { current: current }
     end
 
   end

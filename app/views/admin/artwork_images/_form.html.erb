@@ -14,9 +14,11 @@
     </div>
   <% end %>
 
-  <%= form.file_field :image_file %>
+  <%= content_tag :div, class: ['mb-3'] do %>
+    <%= form.label :image_file, 'Image File <span class="required">*</span>'.html_safe, class: 'form-label' %>
+    <%= form.file_field :image_file, required: true, class: 'form-control' %>
+  <% end %>
 
-  <div class="actions">
-    <%= form.submit %>
-  </div>
+  <%= render 'admin/shared/form_buttons', form: form, back_link: admin_artwork_artwork_images_path %>
+
 <% end %>
