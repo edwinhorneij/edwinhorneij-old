@@ -1,0 +1,19 @@
+<% content_for :header_left do %>
+  <%= content_tag :h1, [
+    link_to('User', admin_users_path),
+      @user.email,
+    'Edit'
+  ].join(' / ').html_safe %>
+<% end %>
+
+<% content_for :header_right do %>
+<%= link_to 'New User', new_admin_user_path, class: 'btn btn-success' %>
+<% end %>
+
+<%= render partial: 'admin/shared/header' %>
+
+<%= content_tag :div, class: 'row gx-5 pt-5' do %>
+  <%= content_tag :div, class: 'col-9' do %>
+    <%= render 'form', user: @user %>
+  <% end %>
+<% end %>

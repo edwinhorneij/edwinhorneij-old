@@ -1,0 +1,11 @@
+<%= form_with(model: [:admin, user]) do |form| %>
+
+  <%= content_tag :div, class: ['mb-3'] do %>
+    <%= form.label :email, 'Email <span class="required">*</span>'.html_safe, class: 'form-label' %>
+    <%#= form.text_field :email, required: true, class: 'form-control' %>
+    <%= form.email_field :email, required: true, class: 'form-control' %>
+  <% end %>
+
+  <%= render 'admin/shared/form_buttons', form: form, back_link: admin_users_path %>
+
+<% end %>

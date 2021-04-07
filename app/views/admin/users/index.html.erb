@@ -1,0 +1,36 @@
+<% content_for :header_left do %>
+  <%= content_tag :h1, [
+    link_to('User', admin_users_path),
+    'New Artwork'
+  ].join(' / ').html_safe %>
+<% end %>
+
+<%= render partial: 'admin/shared/header' %>
+
+<%= content_tag :div, class: 'row gx-5 pt-5' do %>
+  <%= content_tag :div, class: 'col-12' do %>
+
+    <table class="table">
+      <thead>
+      <tr>
+        <th>Email</th>
+
+        <th colspan="2"></th>
+      </tr>
+      </thead>
+
+      <tbody>
+      <% @users.each do |user| %>
+        <tr>
+          <td><%= user.email %></td>
+
+          <td><%= link_to 'Edit', edit_admin_user_path(user) %></td>
+          <td><%= link_to 'Destroy', [:admin, user], method: :delete, data: { confirm: 'Are you sure?' } %></td>
+        </tr>
+      <% end %>
+      </tbody>
+    </table>
+
+  <% end %>
+<% end %>
+

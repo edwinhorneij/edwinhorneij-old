@@ -1,0 +1,7 @@
+<h1>New User</h1>
+
+<%= content_tag :div, class: 'row gx-5 pt-5' do %>
+  <%= content_tag :div, class: 'col-9' do %>
+    <%= render 'form', user: @user %>
+  <% end %>
+<% end %>
