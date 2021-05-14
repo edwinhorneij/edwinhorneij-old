@@ -81,6 +81,6 @@ test:
 #
 production:
   <<: *default
-  database: edwinhorneij_production
-  username: edwinhorneij
+  database: edwinhorneij
+  username: rails
   password: <%= ENV['EDWINHORNEIJ_DATABASE_PASSWORD'] %>
