@@ -2,7 +2,7 @@
 lock "~> 3.16.0"
 
 set :application, "edwinhorneij"
-set :repo_url, "https://github.com/edwinhorneij/edwinhorneij"
+set :repo_url, "https://#{Rails.application.credentials.github[:username]}:#{Rails.application.credentials.github[:password]}@github.com/edwinhorneij/edwinhorneij"
 
 # Default branch is :master
 # ask :branch, `git rev-parse --abbrev-ref HEAD`.chomp
