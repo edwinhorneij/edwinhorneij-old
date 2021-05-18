@@ -1,7 +1,7 @@
-<p id="notice"><%= notice %></p>
 
-<h1>Artworks</h1>
+<h1>Artwork</h1>
 
+<% if @artworks.any? %>
 <table>
   <thead>
     <tr>
@@ -21,3 +21,6 @@
     <% end %>
   </tbody>
 </table>
+<% else %>
+  <p class="lead">No artwork found.</p>
+<% end %>
