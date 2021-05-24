@@ -1,0 +1,15 @@
+<%= form_with(model: [:admin, article]) do |form| %>
+
+  <%= content_tag :div, class: ['mb-3'] do %>
+    <%= form.label :title, 'Title <span class="required">*</span>'.html_safe, class: 'form-label' %>
+    <%= form.text_field :title, required: true, class: 'form-control' %>
+  <% end %>
+
+  <%= content_tag :div, class: ['mb-3'] do %>
+    <%= form.label :body, 'Body <span class="required">*</span>'.html_safe, class: 'form-label' %>
+    <%= form.text_area :body, rows: 9, required: false, class: 'form-control' %>
+  <% end %>
+
+  <%= render 'admin/shared/form_buttons', form: form, back_link: admin_articles_path %>
+
+<% end %>
