@@ -1,3 +1,5 @@
+<%= tinymce_assets %>
+
 <%= form_with(model: [:admin, article]) do |form| %>
 
   <%= content_tag :div, class: ['mb-3'] do %>
@@ -7,9 +9,11 @@
 
   <%= content_tag :div, class: ['mb-3'] do %>
     <%= form.label :body, 'Body <span class="required">*</span>'.html_safe, class: 'form-label' %>
-    <%= form.text_area :body, rows: 9, required: false, class: 'form-control' %>
+    <%= form.text_area :body, rows: 9, required: false, class: 'form-control tinymce' %>
   <% end %>
 
   <%= render 'admin/shared/form_buttons', form: form, back_link: admin_articles_path %>
 
 <% end %>
+
+<%= tinymce %>
