@@ -59,6 +59,7 @@ group :development do
   gem 'capistrano-rbenv', '~> 2.2', require: false
   gem 'capistrano-passenger', require: false
 
+  # Required for net-ssh gem to function for deploy, see https://github.com/net-ssh/net-ssh/issues/565
   gem 'ed25519', '>= 1.2', '< 2.0'
   gem 'bcrypt_pbkdf', '>= 1.0', '< 2.0'
 end
