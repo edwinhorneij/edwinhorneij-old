@@ -19,14 +19,17 @@
   </head>
 
   <body>
-    <%= render 'layouts/navbar' %>
+  <%= render 'layouts/navbar' %>
 
-    <p class="notice"><%= notice %></p>
-    <p class="alert"><%= alert %></p>
+  <%= content_tag :main, class: 'container-fluid p-5' do %>
 
-    <%= content_tag :main, class: 'container-fluid' do %>
-      <%= yield %>
+    <%= content_tag :div, id: 'flash-container' do %>
+      <%= render partial: 'shared/flash' %>
     <% end %>
+
+    <%= yield %>
+
+  <% end %>
 
   </body>
 </html>

@@ -20,9 +20,6 @@
   <body>
     <%= render 'admin/layouts/navbar' %>
 
-    <p class="notice"><%= notice %></p>
-    <p class="alert"><%= alert %></p>
-
     <%= content_tag :main, class: 'container-fluid px-5' do %>
       <%= yield %>
     <% end %>
