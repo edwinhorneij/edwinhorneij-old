@@ -6,10 +6,6 @@
   ].join(' / ').html_safe %>
 <% end %>
 
-<% content_for :header_right do %>
-<%= link_to 'New User', new_admin_user_path, class: 'btn btn-success' %>
-<% end %>
-
 <%= render partial: 'admin/shared/header' %>
 
 <%= content_tag :div, class: 'row gx-5 pt-5' do %>

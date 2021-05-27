@@ -1,4 +1,9 @@
-<h1>New User</h1>
+<% content_for :header_left do %>
+  <%= content_tag :h1, [
+    link_to('Users', admin_users_path),
+    'New User'
+  ].join(' / ').html_safe %>
+<% end %>
 
 <%= content_tag :div, class: 'row gx-5 pt-5' do %>
   <%= content_tag :div, class: 'col-9' do %>

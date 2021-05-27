@@ -1,5 +1,12 @@
-<h1>New Article</h1>
+<% content_for :header_left do %>
+  <%= content_tag :h1, [
+    link_to('Articles', admin_articles_path),
+    'New Article'
+  ].join(' / ').html_safe %>
+<% end %>
 
-<%= render 'form', article: @article %>
-
-<%= link_to 'Back', admin_articles_path %>
+<%= content_tag :div, class: 'row gx-5 pt-5' do %>
+  <%= content_tag :div, class: 'col-9' do %>
+    <%= render 'form', article: @article %>
+  <% end %>
+<% end %>

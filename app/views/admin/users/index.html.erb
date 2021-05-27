@@ -1,8 +1,9 @@
 <% content_for :header_left do %>
-  <%= content_tag :h1, [
-    link_to('User', admin_users_path),
-    'New Artwork'
-  ].join(' / ').html_safe %>
+  <%= content_tag :h1, 'Users' %>
+<% end %>
+
+<% content_for :header_right do %>
+  <%= link_to 'New User', new_admin_user_path, class: 'btn btn-success' %>
 <% end %>
 
 <%= render partial: 'admin/shared/header' %>
