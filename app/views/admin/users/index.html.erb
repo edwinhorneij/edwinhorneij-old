@@ -8,12 +8,15 @@
 
 <%= render partial: 'admin/shared/header' %>
 
-<%= content_tag :div, class: 'row gx-5 pt-5' do %>
+<%= content_tag :div, class: 'row gx-5' do %>
   <%= content_tag :div, class: 'col-12' do %>
 
-    <table class="table">
+    <% if @users.any? %>
+
+    <%= content_tag :table, class: 'table' do %>
       <thead>
       <tr>
+        <th>ID</th>
         <th>Email</th>
 
         <th colspan="2"></th>
@@ -23,6 +26,7 @@
       <tbody>
       <% @users.each do |user| %>
         <tr>
+          <td><%= user.id %></td>
           <td><%= user.email %></td>
 
           <td><%= link_to 'Edit', edit_admin_user_path(user) %></td>
@@ -30,8 +34,15 @@
         </tr>
       <% end %>
       </tbody>
-    </table>
+    <% end %>
+
+    <% else %>
+
+      <%= content_tag :div, class: 'mt-5' do %>
+        <p class="lead">No users found. <%= link_to 'Create one', new_admin_user_path %>.</p>
+      <% end %>
+
+    <% end %>
 
   <% end %>
 <% end %>
-
