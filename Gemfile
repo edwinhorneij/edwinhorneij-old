@@ -32,7 +32,7 @@ gem 'bootsnap', '>= 1.4.4', require: false
 gem 'devise'
 
 # Format article text
-gem 'tinymce-rails'
+# gem 'tinymce-rails'
 
 group :production do
   gem 'passenger', '>= 5.3.2', require: 'phusion_passenger/rack_handler'
