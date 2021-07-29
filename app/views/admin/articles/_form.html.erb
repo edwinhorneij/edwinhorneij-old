@@ -1,4 +1,4 @@
-<%#= tinymce_assets %>
+<%= tinymce_assets %>
 
 <%= form_with(model: [:admin, article]) do |form| %>
 
@@ -17,3 +17,18 @@
 <% end %>
 
 <%#= tinymce %>
+<script>
+    //<![CDATA[
+    window.TinyMCERails.configuration.default = {
+        selector: "textarea.tinymce",
+        cache_suffix: "?v=5.8.2",
+        menubar: false,
+        toolbar: ['undo redo | formatselect |  bold italic | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | removeformat | image | link'],
+        //["undo redo | formatselect |  bold italic backcolor | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | removeformat","image | link"],
+        plugins: "image,link"
+    };
+    window.TinyMCERails.initialize('default', {
+
+    });
+    //]]>
+</script>
