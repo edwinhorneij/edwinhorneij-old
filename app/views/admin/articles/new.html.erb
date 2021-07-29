@@ -5,6 +5,8 @@
   ].join(' / ').html_safe %>
 <% end %>
 
+<%= render partial: 'admin/shared/header' %>
+
 <%= content_tag :div, class: 'row gx-5 pt-5' do %>
   <%= content_tag :div, class: 'col-9' do %>
     <%= render 'form', article: @article %>
