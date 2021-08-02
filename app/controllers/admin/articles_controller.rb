@@ -43,7 +43,7 @@ module Admin
     end
 
     def article_params
-      params.require(:article).permit(:title, :body)
+      params.require(:article).permit(:title, :body, :content)
     end
 
   end
