@@ -10,13 +10,7 @@
     <%= javascript_pack_tag 'application', 'data-turbolinks-track': 'reload' %>
     <%= javascript_pack_tag 'admin', 'data-turbolinks-track': 'reload' %>
 
-    <script>
-        $(document).on('turbolinks:load', function() {
-            setTimeout(function() {
-                $('.alert-info, .alert-success, .alert-warning').hide('slow');
-            }, 3000);
-        })
-    </script>
+    <%= favicon_link_tag asset_path('favicon.ico'), rel: 'icon', type: 'image/x-icon' %>
   </head>
 
   <body>
