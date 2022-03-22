@@ -60,3 +60,5 @@ server '143.198.50.98', user: 'rails', roles: %w{app db web}
 #     auth_methods: %w(publickey password)
 #     # password: "please use keys"
 #   }
+
+set :branch, 'main'
