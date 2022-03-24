@@ -7,6 +7,8 @@ class User < ApplicationRecord
   devise :database_authenticatable, :registerable,
          :recoverable, :rememberable, :validatable
 
+  validates_presence_of :email
+
   after_create :assign_default_role
 
   def assign_default_role
@@ -23,6 +25,10 @@ class User < ApplicationRecord
     else
       self.remove_role :administrator
     end
+  end
+
+  def name
+    "#{self.first_name} #{self.last_name}"
   end
 
 end

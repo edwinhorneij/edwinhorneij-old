@@ -1,7 +1,7 @@
 <% content_for :header_left do %>
   <%= content_tag :h1, [
     link_to('User', admin_users_path),
-      @user.email,
+    (@user.name ? @user.name : @user.email),
     'Edit'
   ].join(' / ').html_safe %>
 <% end %>

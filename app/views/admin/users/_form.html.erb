@@ -1,9 +1,30 @@
 <%= form_with(model: [:admin, user]) do |form| %>
 
   <%= content_tag :div, class: ['mb-3'] do %>
+    <%= form.label :first_name, class: 'form-label' %>
+    <%= form.text_field :first_name, class: 'form-control' %>
+  <% end %>
+
+  <%= content_tag :div, class: ['mb-3'] do %>
+    <%= form.label :last_name, class: 'form-label' %>
+    <%= form.text_field :last_name, class: 'form-control' %>
+  <% end %>
+
+  <%= content_tag :div, class: ['mb-3'] do %>
     <%= form.label :email, 'Email <span class="required">*</span>'.html_safe, class: 'form-label' %>
-    <%#= form.text_field :email, required: true, class: 'form-control' %>
     <%= form.email_field :email, required: true, class: 'form-control' %>
+  <% end %>
+
+  <% unless @user.persisted? %>
+    <%= content_tag :div, class: ['mb-3'] do %>
+      <%= form.label :password, class: 'form-label' %> <span class="required">*</span>
+      <%= form.password_field :password, autocomplete: 'current-password', class: 'form-control', onblur: 'users.validatePasswordFields()' %>
+    <% end %>
+
+    <%= content_tag :div, class: ['mb-3'] do %>
+      <%= form.label :password_confirmation, class: 'form-label' %> <span class="required">*</span>
+      <%= form.password_field :password_confirmation, autocomplete: 'current-password', class: 'form-control', onblur: 'users.validatePasswordFields()' %>
+    <% end %>
   <% end %>
 
   <%= content_tag :div, class: 'form-check col mx-3 mb-3' do %>
