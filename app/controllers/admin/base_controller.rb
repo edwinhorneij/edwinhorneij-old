@@ -1,10 +1,9 @@
 module Admin
   class BaseController < ApplicationController
 
-    layout 'admin/layouts/application'
+    layout 'admin/application'
 
     before_action :authenticate_user!
-
 
   end
 end

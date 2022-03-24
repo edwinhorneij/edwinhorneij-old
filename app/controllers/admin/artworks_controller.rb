@@ -11,8 +11,7 @@ module Admin
       @artwork = Artwork.new
     end
 
-    def edit
-    end
+    def edit; end
 
     # POST /artworks or /artworks.json
     def create
@@ -20,7 +19,7 @@ module Admin
 
       respond_to do |format|
         if @artwork.save
-          format.html { redirect_to @artwork, notice: "Artwork was successfully created." }
+          format.html { redirect_to edit_admin_artwork_path @artwork, notice: "Artwork was successfully created." }
           format.json { render :edit, status: :created, location: @artwork }
         else
           format.html { render :new, status: :unprocessable_entity }
@@ -33,7 +32,7 @@ module Admin
     def update
       respond_to do |format|
         if @artwork.update(artwork_params)
-          format.html { redirect_to [:edit, :admin, @artwork], notice: "Artwork was successfully updated." }
+          format.html { redirect_to edit_admin_artwork_path @artwork, notice: "Artwork was successfully updated." }
           format.json { render :edit, status: :ok, location: @artwork }
         else
           format.html { render :edit, status: :unprocessable_entity }
@@ -46,7 +45,7 @@ module Admin
     def destroy
       @artwork.destroy
       respond_to do |format|
-        format.html { redirect_to artworks_url, notice: "Artwork was successfully destroyed." }
+        format.html { redirect_to admin_artworks_path, notice: "Artwork was successfully destroyed." }
         format.json { head :no_content }
       end
     end

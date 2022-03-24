@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en-US">
+  <head>
+    <title>Edwin Horneij | Admin</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    <%= javascript_include_tag "application", "data-turbo-track": "reload", defer: true %>
+    <%= favicon_link_tag asset_path('favicon.ico'), rel: 'icon', type: 'image/x-icon' %>
+  </head>
+
+  <body>
+    <%= render 'layouts/admin/navbar' %>
+
+    <%= content_tag :main, class: 'container-fluid mt-5 px-5' do %>
+      <%= yield %>
+    <% end %>
+
+  </body>
+</html>
