@@ -45,6 +45,14 @@
 
       <% end %>
 
+      <% if current_user.try(:administrator) %>
+        <ul class="navbar-nav ms-auto">
+        <li class="nav-item">
+          <%= link_to 'Admin', admin_root_path, class: 'nav-link' %>
+        </li>
+        </ul>
+
+      <% end %>
     </div>
   </div>
 </nav>
