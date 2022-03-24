@@ -6,6 +6,11 @@
     <%= form.email_field :email, required: true, class: 'form-control' %>
   <% end %>
 
+  <%= content_tag :div, class: 'form-check col mx-3 mb-3' do %>
+    <%= form.check_box :administrator, class: 'form-check-input' %>
+    <%= form.label :administrator, class: 'form-check-label' %>
+  <% end %>
+
   <%= render 'admin/shared/form_buttons', form: form, back_link: admin_users_path %>
 
 <% end %>

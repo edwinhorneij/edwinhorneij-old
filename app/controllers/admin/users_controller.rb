@@ -58,7 +58,7 @@ module Admin
     end
 
     def user_params
-      params.require(:user).permit(:email)
+      params.require(:user).permit(:email, :administrator)
     end
   end
 
