@@ -29,7 +29,15 @@
             <td><%= artwork.id %></td>
             <td><%= artwork.title %></td>
             <td><%= artwork.creation_date %></td>
-            <td><%= link_to 'Edit', edit_admin_artwork_path(artwork) %></td>
+            <td class="actions">
+              <%= admin_edit_link(artwork) %>
+              <%= link_to '<i class="bi-trash"></i>'.html_safe,
+                          admin_artwork_path(artwork),
+                          data: { turbo_method: :delete },
+                          aria: { label: 'Permanently delete' },
+                          title: 'Permanently delete' %>
+            </td>
+
             <td><%= link_to 'Destroy', artwork, method: :delete, data: { confirm: 'Are you sure?' } %></td>
           </tr>
         <% end %>
