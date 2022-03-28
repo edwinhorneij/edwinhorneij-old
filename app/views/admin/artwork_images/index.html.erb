@@ -23,7 +23,7 @@
 <%= content_tag :table, class: 'table' do %>
   <thead>
     <tr>
-      <th colspan="3"></th>
+      <th colspan="2"></th>
     </tr>
   </thead>
 
@@ -31,7 +31,6 @@
     <% @artwork_images.each do |artwork_image| %>
       <tr>
         <td><%= image_tag(artwork_image.image_file.variant(resize_to_limit: [60, 60]).processed) %></td>
-        <td><%= link_to 'Destroy', admin_artwork_artwork_image_path(@artwork, artwork_image), method: :delete, data: { confirm: 'Are you sure?' } %></td>
         <td class="actions">
           <%= admin_edit_link([@artwork, artwork_image]) %>
           <%= link_to '<i class="bi-trash"></i>'.html_safe, admin_artwork_artwork_image_path(@artwork, artwork_image),
