@@ -6,7 +6,7 @@
 
 <%= content_tag :div, class: 'row' do %>
   <%= content_tag :div, class: 'col' do %>
-    <%= image_tag(@artwork.artwork_images.first.image_file.variant(resize_to_limit: [800, 800])) %>
+    <%= image_tag(@artwork.artwork_images.first.image_file.variant(resize_to_limit: [800, 800]).processed) %>
   <% end %>
   <%= content_tag :div, class: 'col' do %>
     <h3><%= @artwork.creation_date %></h3>
