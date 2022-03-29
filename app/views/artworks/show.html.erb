@@ -3,13 +3,14 @@
 <%= content_tag :div, class: 'row mt-5' do %>
   <%= content_tag :div, class: 'col' do %>
 
-    <h2><%= @artwork.title %></h2>
-    <h3><%= @artwork.creation_date %></h3>
-
     <% if @artwork.artwork_images.any? %>
-      <%= image_tag(@artwork.artwork_images.first.image_file.variant(resize_to_limit: [800, 800]).processed) %>
+      <%= content_tag :div, class: 'mb-3' do %>
+        <%= image_tag(@artwork.artwork_images.first.image_file.variant(resize_to_limit: [800, 800]).processed) %>
+      <% end %>
     <% end %>
 
+    <h2><span class="title"><%= @artwork.title %></span>, <%= @artwork.creation_date %></h2>
+    <p><%= @artwork.media %>, <%= @artwork.dimensions %></p>
     <p><%= @artwork.notes %></p>
 
   <% end %>

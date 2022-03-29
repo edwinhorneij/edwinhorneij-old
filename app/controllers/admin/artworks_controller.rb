@@ -19,7 +19,10 @@ module Admin
 
       respond_to do |format|
         if @artwork.save
-          format.html { redirect_to edit_admin_artwork_path @artwork, notice: "Artwork was successfully created." }
+          format.html do
+            flash[:notice] = 'Artwork created.'
+            redirect_to edit_admin_artwork_path @artwork
+          end
           format.json { render :edit, status: :created, location: @artwork }
         else
           format.html { render :new, status: :unprocessable_entity }
@@ -32,7 +35,10 @@ module Admin
     def update
       respond_to do |format|
         if @artwork.update(artwork_params)
-          format.html { redirect_to edit_admin_artwork_path @artwork, notice: "Artwork was successfully updated." }
+          format.html do
+            flash[:notice] = 'Artwork updated.'
+            redirect_to edit_admin_artwork_path @artwork
+          end
           format.json { render :edit, status: :ok, location: @artwork }
         else
           format.html { render :edit, status: :unprocessable_entity }
@@ -45,7 +51,10 @@ module Admin
     def destroy
       @artwork.destroy
       respond_to do |format|
-        format.html { redirect_to admin_artworks_path, notice: "Artwork was successfully destroyed." }
+        format.html do
+          flash[:notice] = 'Artwork deleted.'
+          redirect_to admin_artworks_path
+        end
         format.json { head :no_content }
       end
     end
@@ -57,7 +66,7 @@ module Admin
     end
 
     def artwork_params
-      params.require(:artwork).permit(:title, :creation_date, :notes)
+      params.require(:artwork).permit(:title, :creation_date, :media, :dimensions, :notes)
     end
   end
 

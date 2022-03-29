@@ -11,8 +11,18 @@
   <% end %>
 
   <%= content_tag :div, class: ['mb-3'] do %>
+    <%= form.label :media, 'Media <span class="required">*</span>'.html_safe, class: 'form-label' %>
+    <%= form.text_field :media, required: true, class: 'form-control' %>
+  <% end %>
+
+  <%= content_tag :div, class: ['mb-3'] do %>
+    <%= form.label :dimensions, 'Dimensions <span class="required">*</span>'.html_safe, class: 'form-label' %>
+    <%= form.text_field :dimensions, required: true, class: 'form-control' %>
+  <% end %>
+
+  <%= content_tag :div, class: ['mb-3'] do %>
     <%= form.label :notes, 'Description', class: 'form-label' %>
-    <%= form.text_area :notes, rows: 3, required: false, class: 'form-control' %>
+    <%= form.rich_text_area :notes, required: false, class: 'form-control' %>
   <% end %>
 
   <%= render 'admin/shared/form_buttons', form: form, back_link: admin_artworks_path %>

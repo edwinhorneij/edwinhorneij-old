@@ -11,13 +11,13 @@ module Admin
       @article = Article.new
     end
 
-    def edit
-    end
+    def edit; end
 
     def create
       @article = Article.new(article_params)
       if @article.save
-        redirect_to edit_admin_article_path(@article), notice: "Article was successfully created."
+        flash[:notice] = 'Article created.'
+        redirect_to edit_admin_article_path(@article)
       else
         render [:admin, :new], status: :unprocessable_entity
       end
@@ -25,7 +25,8 @@ module Admin
 
     def update
       if @article.update(article_params)
-        redirect_to edit_admin_article_path(@article), notice: "Article was successfully updated."
+        flash[:notice] = 'Article updated.'
+        redirect_to edit_admin_article_path(@article)
       else
         render [:admin, :edit], status: :unprocessable_entity
       end
@@ -33,7 +34,8 @@ module Admin
 
     def destroy
       @article.destroy
-      redirect_to admin_articles_path, notice: "Article was successfully destroyed."
+      flash[:notice] = 'Article deleted.'
+      redirect_to admin_articles_path
     end
 
     private
