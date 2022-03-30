@@ -1,5 +1,9 @@
-<% flash.each do |key, value| %>
-    <%= content_tag :div, class: flash_class(key) do %>
+<% if flash.any? %>
+  <%= content_tag :div, id: 'alert' do %>
+    <% flash.each do |key, value| %>
+      <%= content_tag :div, class: flash_class(key) do %>
         <%= value %>
+      <% end %>
     <% end %>
+  <% end %>
 <% end %>
