@@ -1,7 +1,7 @@
 module Admin
   class ArtworksController < Admin::BaseController
 
-    before_action :set_artwork, only: %i[edit update destroy]
+    before_action :set_artwork, only: %i[edit update destroy deactivate reactivate]
 
     def index
       @artworks = Artwork.all
@@ -57,6 +57,18 @@ module Admin
         end
         format.json { head :no_content }
       end
+    end
+
+    def deactivate
+      @artwork.discard
+      flash[:notice] = 'Artwork deactivated.'
+      redirect_to admin_artworks_path
+    end
+
+    def reactivate
+      @artwork.undiscard
+      flash[:notice] = 'Artwork reactivated.'
+      redirect_to admin_artworks_path
     end
 
     private

@@ -1,61 +1,81 @@
 module Admin
   class ArtworkImagesController < Admin::BaseController
 
-    before_action :set_artwork_image, only: %i[edit update destroy]
-    before_action :set_artwork, only: %i[index new create edit update]
+    before_action :set_artwork_image, only: %i[ edit update destroy deactivate reactivate ]
+    before_action :set_artwork, only: %i[ index new create edit update deactivate reactivate ]
 
     def index
       @artwork_images = ArtworkImage.where(artwork_id: params[:artwork_id])
     end
 
-    # GET /admin/artwork_images/1 or /admin/artwork_images/1.json
-    def show
-    end
+    def show; end
 
-    # GET /admin/artwork_images/new
     def new
       @artwork_image = ArtworkImage.new
     end
 
-    # GET /admin/artwork_images/1/edit
-    def edit
-    end
+    def edit; end
 
-    # POST /admin/artwork_images or /admin/artwork_images.json
     def create
       @artwork_image = ArtworkImage.new(artwork_image_params)
-
-      respond_to do |format|
-        if @artwork_image.save
-          format.html { redirect_to admin_artwork_artwork_images_url, notice: "Artwork image was successfully created." }
+      if @artwork_image.save
+        respond_to do |format|
+          format.html do
+            flash[:notice] = 'Artwork image created.'
+            redirect_to admin_artwork_artwork_images_url(@artwork)
+          end
           format.json { render :show, status: :created, location: @artwork_image }
-        else
-          format.html { render :new, status: :unprocessable_entity }
+        end
+      else
+        respond_to do |format|
+          format.html do
+            render :new, status: :unprocessable_entity
+          end
           format.json { render json: @artwork_image.errors, status: :unprocessable_entity }
         end
       end
     end
 
-    # PATCH/PUT /admin/artwork_images/1 or /admin/artwork_images/1.json
     def update
-      respond_to do |format|
-        if @artwork_image.update(artwork_image_params)
-          format.html { redirect_to [:admin, @artwork, @artwork_image], notice: "ArtworkImage was successfully updated." }
+      if @artwork_image.update(artwork_image_params)
+        respond_to do |format|
+          format.html do
+            flash[:notice] = 'Artwork image updated.'
+            redirect_to admin_artwork_artwork_images_url(@artwork)
+          end
           format.json { render :show, status: :ok, location: @artwork_image }
-        else
-          format.html { render :edit, status: :unprocessable_entity }
+        end
+      else
+        respond_to do |format|
+          format.html do
+            render :edit, status: :unprocessable_entity
+          end
           format.json { render json: @artwork_image.errors, status: :unprocessable_entity }
         end
       end
     end
 
-    # DELETE /admin/artwork_images/1 or /admin/artwork_images/1.json
     def destroy
       @artwork_image.destroy
       respond_to do |format|
-        format.html { redirect_to admin_artwork_artwork_images_url, notice: "ArtworkImage was successfully destroyed." }
+        format.html do
+          flash[:notice] = 'Artwork image destroyed.'
+          redirect_to admin_artwork_artwork_images_url(@artwork)
+        end
         format.json { head :no_content }
       end
+    end
+
+    def deactivate
+      @artwork_image.discard
+      flash[:notice] = 'Artwork image deactivated.'
+      redirect_to admin_artwork_artwork_images_url(@artwork)
+    end
+
+    def reactivate
+      @artwork_image.undiscard
+      flash[:notice] = 'Artwork image reactivated.'
+      redirect_to admin_artwork_artwork_images_url(@artwork)
     end
 
     private

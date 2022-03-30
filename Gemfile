@@ -55,6 +55,9 @@ gem "image_processing", ">= 1.2"
 gem 'devise'
 gem 'rolify'
 
+# Flag records as discarded
+gem 'discard', '~> 1.2'
+
 group :production do
   gem 'passenger', '>= 5.3.2', require: 'phusion_passenger/rack_handler'
 end

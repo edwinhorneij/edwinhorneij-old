@@ -13,15 +13,20 @@ Rails.application.routes.draw do
 
   namespace :admin do
 
-    root 'artworks#index'
-
-    resources :artworks do
-      resources :artwork_images
+    concern :deactivatable do
+      patch :deactivate, on: :member
+      patch :reactivate, on: :member
     end
 
-    resources :articles, except: [:show]
+    root 'artworks#index'
 
-    resources :users
+    resources :artworks, concerns: :deactivatable do
+      resources :artwork_images, concerns: :deactivatable
+    end
+
+    resources :articles, except: [:show], concerns: :deactivatable
+
+    resources :users, concerns: :deactivatable
 
   end
 

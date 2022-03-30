@@ -3,7 +3,7 @@ class ArtworksController < BaseController
   before_action :set_artwork, only: %i[show]
 
   def index
-    @artworks = Artwork.all
+    @artworks = Artwork.kept
   end
 
   def show; end

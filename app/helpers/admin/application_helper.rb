@@ -34,16 +34,28 @@ module Admin
       link_to('<i class="bi-pencil"></i>'.html_safe, path)
     end
 
-    def admin_destroy_button(obj)
-      path = polymorphic_path [:admin, obj]
-      html_options = { 'data-turbo-method': :delete, 'aria-label': 'Permanently delete', title: 'Permanently delete' }
-      if obj.is_a?(User) && current_user == obj
-        html_options['data-confirm'] = 'Are you sure you want to delete your account? You will not be able to sign in again.'
-      else
-        html_options['data-confirm'] = 'Are you sure you want to permanently delete this record? This action cannot be undone.'
-      end
-      link_to(content_tag(:span, nil, { 'data-feather': 'x' }), path, html_options)
+    def admin_deactivate_link(obj)
+      path = polymorphic_path([:admin, obj], action: :deactivate)
+      html_options = { data: { turbo_method: :patch }, aria: { label: 'Deactivate' }, title: 'Deactivate' }
+      link_to('<i class="bi-toggle-on"></i>'.html_safe, path, html_options)
     end
+
+    def admin_reactivate_link(obj)
+      path = polymorphic_path([:admin, obj], action: :reactivate)
+      html_options = { data: { turbo_method: :patch }, aria: { label: 'Reactivate' }, title: 'Reactivate' }
+      link_to('<i class="bi-toggle-off"></i>'.html_safe, path, html_options)
+    end
+
+    # def admin_destroy_link(obj)
+    #   path = polymorphic_path [:admin, obj].flatten
+    #   html_options = { 'data-turbo-method': :delete, 'aria-label': 'Permanently delete', title: 'Permanently delete' }
+    #   html_options['data-confirm'] = if obj.is_a?(User) && current_user == obj
+    #                                    'Are you sure you want to delete your account? You will not be able to sign in again.'
+    #                                  else
+    #                                    'Are you sure you want to permanently delete this record? This action cannot be undone.'
+    #                                  end
+    #   link_to(content_tag(:span, nil, { 'data-feather': 'x' }), path, html_options)
+    # end
 
   end
 end

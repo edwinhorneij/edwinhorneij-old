@@ -1,7 +1,7 @@
 module Admin
   class ArticlesController < Admin::BaseController
 
-    before_action :set_article, only: %i[ edit update destroy ]
+    before_action :set_article, only: %i[ edit update destroy deactivate reactivate ]
 
     def index
       @articles = Article.all
@@ -35,6 +35,18 @@ module Admin
     def destroy
       @article.destroy
       flash[:notice] = 'Article deleted.'
+      redirect_to admin_articles_path
+    end
+
+    def deactivate
+      @article.discard
+      flash[:notice] = 'Article deactivated.'
+      redirect_to admin_articles_path
+    end
+
+    def reactivate
+      @article.undiscard
+      flash[:notice] = 'Article reactivated.'
       redirect_to admin_articles_path
     end
 

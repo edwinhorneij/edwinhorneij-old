@@ -1,7 +1,7 @@
 class ArticlesController < BaseController
 
   def index
-    @articles = Article.all
+    @articles = Article.kept
   end
 
   def show

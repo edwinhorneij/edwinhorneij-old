@@ -1,7 +1,7 @@
 module Admin
   class UsersController < Admin::BaseController
 
-    before_action :set_user, only: %i[edit update destroy]
+    before_action :set_user, only: %i[edit update destroy deactivate reactivate]
 
     def index
       @users = User.all
@@ -11,16 +11,17 @@ module Admin
       @user = User.new
     end
 
-    def edit
-    end
+    def edit; end
 
-    # POST /users or /users.json
     def create
       @user = User.new(user_params)
 
       respond_to do |format|
         if @user.save
-          format.html { redirect_to @user, notice: "User was successfully created." }
+          format.html do
+            flash[:notice] = 'User created.'
+            redirect_to admin_user_path @user
+          end
           format.json { render :edit, status: :created, location: @user }
         else
           format.html { render :new, status: :unprocessable_entity }
@@ -29,11 +30,13 @@ module Admin
       end
     end
 
-    # PATCH/PUT /users/1 or /users/1.json
     def update
       respond_to do |format|
         if @user.update(user_params)
-          format.html { redirect_to [:edit, :admin, @user], notice: "User was successfully updated." }
+          format.html do
+            flash[:notice] = 'User updated.'
+            redirect_to admin_user_path @user
+          end
           format.json { render :edit, status: :ok, location: @user }
         else
           format.html { render :edit, status: :unprocessable_entity }
@@ -46,9 +49,24 @@ module Admin
     def destroy
       @user.destroy
       respond_to do |format|
-        format.html { redirect_to users_url, notice: "User was successfully destroyed." }
+        format.html do
+          flash[:notice] = 'User destroyed.'
+          redirect_to admin_users_path @user
+        end
         format.json { head :no_content }
       end
+    end
+
+    def deactivate
+      @user.discard
+      flash[:notice] = 'User deactivated.'
+      redirect_to admin_users_path
+    end
+
+    def reactivate
+      @user.undiscard
+      flash[:notice] = 'User reactivated.'
+      redirect_to admin_users_path
     end
 
     private
