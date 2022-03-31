@@ -5,7 +5,7 @@ module Admin
     before_action :set_artwork, only: %i[ index new create edit update deactivate reactivate ]
 
     def index
-      @artwork_images = ArtworkImage.where(artwork_id: params[:artwork_id])
+      @artwork_images = ArtworkImage.where(artwork_id: @artwork.id)
     end
 
     def show; end
@@ -85,7 +85,7 @@ module Admin
     end
 
     def set_artwork
-      @artwork = Artwork.find(params[:artwork_id])
+      @artwork = Artwork.friendly.find(params[:artwork_id])
     end
 
     def artwork_image_params
