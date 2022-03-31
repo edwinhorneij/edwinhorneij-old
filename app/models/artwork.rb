@@ -4,6 +4,9 @@ class Artwork < ApplicationRecord
 
   include Discard::Model
 
+  extend FriendlyId
+  friendly_id :title, use: :slugged
+
   has_rich_text :notes
 
   has_many :artwork_images, inverse_of: :artwork, dependent: :destroy

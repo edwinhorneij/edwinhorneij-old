@@ -11,7 +11,7 @@ class ArtworksController < BaseController
   private
 
   def set_artwork
-    @artwork = Artwork.find(params[:id])
+    @artwork = Artwork.friendly.find(params[:id])
   end
 
 end

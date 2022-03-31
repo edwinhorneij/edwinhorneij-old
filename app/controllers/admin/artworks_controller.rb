@@ -74,7 +74,7 @@ module Admin
     private
 
     def set_artwork
-      @artwork = Artwork.find(params[:id])
+      @artwork = Artwork.friendly.find(params[:id])
     end
 
     def artwork_params
