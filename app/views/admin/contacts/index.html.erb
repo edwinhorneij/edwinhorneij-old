@@ -1,0 +1,52 @@
+<% content_for :header_left do %>
+  <%= content_tag :h1, 'Contacts' %>
+<% end %>
+
+<%= render partial: 'admin/shared/header' %>
+
+<%= content_tag :div, class: 'row gx-5' do %>
+  <%= content_tag :div, class: 'col-12' do %>
+
+    <% if @contacts.any? %>
+
+      <%= content_tag :table, class: 'table' do %>
+        <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Subject</th>
+          <th>Date</th>
+          <th colspan="2"></th>
+        </tr>
+        </thead>
+
+        <tbody>
+        <% @contacts.each do |contact| %>
+          <tr>
+            <td><%= contact.id %></td>
+            <td><%= contact.name %></td>
+            <td><%= contact.subject %></td>
+            <td><%= contact.created_at %></td>
+            <td class="actions">
+              <%= admin_show_link(contact) %>
+              <%#= link_to '<i class="bi-trash"></i>'.html_safe,
+                          admin_contact_path(contact),
+                          data: { turbo_method: :delete },
+                          aria: { label: 'Permanently delete' },
+                          title: 'Permanently delete' %>
+            </td>
+          </tr>
+        <% end %>
+        </tbody>
+      <% end %>
+
+    <% else %>
+
+      <%= content_tag :div, class: 'mt-5' do %>
+        <p class="lead">No contacts found.</p>
+      <% end %>
+
+    <% end %>
+
+  <% end %>
+<% end %>

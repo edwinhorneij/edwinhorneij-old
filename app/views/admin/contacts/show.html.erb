@@ -1,0 +1,33 @@
+<% content_for :header_left do %>
+  <%= content_tag :h1, [
+    link_to('Contacts', admin_contacts_path),
+    @contact.name
+  ].join(' / ').html_safe %>
+<% end %>
+
+<%= render partial: 'admin/shared/header' %>
+
+<%= content_tag :div, class: 'row gx-5', id: 'contact' do %>
+  <%= content_tag :div, class: 'col-8' do %>
+
+    <%= content_tag :table, class: 'table' do %>
+      <%= content_tag :tr do %>
+        <%= content_tag :th, 'Name' %>
+        <%= content_tag :td, @contact.name %>
+      <% end %>
+      <%= content_tag :tr do %>
+        <%= content_tag :th, 'Email' %>
+        <%= content_tag :td, @contact.email %>
+      <% end %>
+      <%= content_tag :tr do %>
+        <%= content_tag :th, 'Subject' %>
+        <%= content_tag :td, @contact.subject %>
+      <% end %>
+      <%= content_tag :tr do %>
+        <%= content_tag :th, 'Message' %>
+        <%= content_tag :td, @contact.message %>
+      <% end %>
+    <% end %>
+
+  <% end %>
+<% end %>

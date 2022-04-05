@@ -29,6 +29,11 @@ module Admin
       link_to label, path, class: klasses, aria: { current: current }
     end
 
+    def admin_show_link(obj)
+      path = polymorphic_path([:admin, obj])
+      link_to('<i class="bi-pencil"></i>'.html_safe, path)
+    end
+
     def admin_edit_link(obj)
       path = edit_polymorphic_path [:admin, obj].flatten
       link_to('<i class="bi-pencil"></i>'.html_safe, path)

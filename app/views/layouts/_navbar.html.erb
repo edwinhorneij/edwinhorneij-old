@@ -6,6 +6,15 @@
     </button>
     <div class="collapse navbar-collapse" id="navbarSupportedContent">
 
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <%= link_to 'Contact', new_contact_path,
+                      class: "nav-link#{controller_name == 'contacts' ? ' active': nil}",
+                      aria: { current: controller_name == 'contacts' ? 'page': nil }
+          %>
+        </li>
+      </ul>
+
       <% if false %>
       <ul class="navbar-nav me-auto mb-2 mb-lg-0">
 
@@ -13,6 +22,7 @@
         <li class="nav-item">
           <a class="nav-link active" aria-current="page" href="/artworks">Artwork</a>
         </li>
+
         <li class="nav-item">
           <a class="nav-link" href="/other">Other</a>
         </li>

@@ -11,6 +11,8 @@ Rails.application.routes.draw do
 
   resources :articles, only: [:index, :show]
 
+  resources :contacts, only: [:new, :create]
+
   namespace :admin do
 
     concern :deactivatable do
@@ -27,6 +29,8 @@ Rails.application.routes.draw do
     resources :articles, except: [:show], concerns: :deactivatable
 
     resources :users, concerns: :deactivatable
+
+    resources :contacts, only: %i[ index show ]
 
   end
 

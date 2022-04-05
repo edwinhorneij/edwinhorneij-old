@@ -1,0 +1,38 @@
+<div class="row justify-content-center">
+  <%= content_tag :div, class: 'col col-4' do %>
+
+    <h1>Contact</h1>
+
+    <p class="lead">Leave a message.</p>
+
+    <%= form_with model: @contact do |form| %>
+
+      <%= content_tag :div, class: ['mb-3'] do %>
+        <%= form.label :name, 'Your Name <span class="required">*</span>'.html_safe, class: 'form-label' %>
+        <%= form.text_field :name, required: true, class: 'form-control' %>
+      <% end %>
+
+      <%= content_tag :div, class: ['mb-3'] do %>
+        <%= form.label :email, 'Your Email Address <span class="required">*</span>'.html_safe, class: 'form-label' %>
+        <%= form.email_field :email, required: true, class: 'form-control' %>
+      <% end %>
+
+      <%= content_tag :div, class: ['mb-3'] do %>
+        <%= form.label :subject, 'Subject <span class="required">*</span>'.html_safe, class: 'form-label' %>
+        <%= form.text_field :subject, required: true, class: 'form-control' %>
+      <% end %>
+
+      <%= content_tag :div, class: ['mb-3'] do %>
+        <%= form.label :message, 'Message <span class="required">*</span>'.html_safe, class: 'form-label' %>
+        <%= form.text_area :message, required: false, class: 'form-control', rows: '9' %>
+      <% end %>
+
+      <%= content_tag :div, class: ['mb-3'] do %>
+        <%= form.button 'Submit', { class: 'btn btn-success' } %>
+        <%= content_tag :button, 'Cancel', type: 'button', class: 'btn btn-light', onclick: "window.location.href='#{root_path}';" %>
+      <% end %>
+
+    <% end %>
+
+  <% end %>
+</div>
