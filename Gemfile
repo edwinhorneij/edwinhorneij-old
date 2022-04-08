@@ -61,6 +61,9 @@ gem 'discard', '~> 1.2'
 # Replace IDs with human-readable slugs in URLs
 gem 'friendly_id', '~> 5.4.0'
 
+# Contact form
+gem 'hcaptcha'
+
 group :production do
   gem 'passenger', '>= 5.3.2', require: 'phusion_passenger/rack_handler'
 end

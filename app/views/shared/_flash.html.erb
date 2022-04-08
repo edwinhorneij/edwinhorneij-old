@@ -1,6 +1,11 @@
 <% if flash.any? %>
   <%= content_tag :div, id: 'alert' do %>
     <% flash.each do |key, value| %>
+
+      <% if key == 'hcaptcha_error' %>
+        <% key = 'error' %>
+      <% end %>
+
       <%= content_tag :div, class: flash_class(key) do %>
         <%= value %>
       <% end %>

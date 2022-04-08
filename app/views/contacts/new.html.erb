@@ -1,13 +1,11 @@
-<% if false %>
-
-<div class="row justify-content-center">
+<%= content_tag :div, class: 'row justify-content-center' do %>
   <%= content_tag :div, class: 'col col-4' do %>
 
-    <h1>Contact</h1>
+    <%= content_tag :h1, 'Contact' %>
 
-    <p class="lead">Leave a message.</p>
+    <%= content_tag :p, 'Leave a message.', class: 'lead' %>
 
-    <%= form_with model: @contact do |form| %>
+    <%= form_with model: @contact, html: { data: { turbo: false } } do |form| %>
 
       <%= content_tag :div, class: ['mb-3'] do %>
         <%= form.label :name, 'Your Name <span class="required">*</span>'.html_safe, class: 'form-label' %>
@@ -26,8 +24,10 @@
 
       <%= content_tag :div, class: ['mb-3'] do %>
         <%= form.label :message, 'Message <span class="required">*</span>'.html_safe, class: 'form-label' %>
-        <%= form.text_area :message, required: false, class: 'form-control', rows: '9' %>
+        <%= form.text_area :message, required: true, class: 'form-control', rows: '9' %>
       <% end %>
+
+      <%= hcaptcha_tags %>
 
       <%= content_tag :div, class: ['mb-3'] do %>
         <%= form.button 'Submit', { class: 'btn btn-success' } %>
@@ -37,6 +37,4 @@
     <% end %>
 
   <% end %>
-</div>
-
 <% end %>

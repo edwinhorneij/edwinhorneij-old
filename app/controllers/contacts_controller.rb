@@ -5,14 +5,26 @@ class ContactsController < BaseController
   end
 
   def create
-    @contact = Contact.new(contact_params)
-    if @contact.save
-      ContactMailer.with(contact: @contact).new_email.deliver_later
-      flash[:notice] = 'Message submitted. Thank you.'
-      redirect_to new_contact_path
+
+    captcha_validated, captcha_response = verify_hcaptcha
+
+    if captcha_validated
+
+      @contact = Contact.new(contact_params)
+      if @contact.save
+        ContactMailer.with(contact: @contact).new_email.deliver_later
+        flash[:notice] = 'Message submitted. Thank you.'
+        redirect_to new_contact_path
+      else
+        render :new, status: :unprocessable_entity
+      end
+
     else
+
       render :new, status: :unprocessable_entity
+
     end
+
   end
 
   private
