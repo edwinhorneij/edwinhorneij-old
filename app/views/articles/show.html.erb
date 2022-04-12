@@ -1,4 +1,8 @@
-<%= content_tag :h1, @article.title %>
-<%= @article.content %>
+<%= content_tag :div, class: 'row' do %>
+  <%= content_tag :div, class: 'col col-xxl-8' do %>
 
-<%= link_to 'Back', articles_path %>
+    <%= content_tag :h1, @article.title %>
+    <%= @article.content %>
+
+  <% end %>
+<% end %>
