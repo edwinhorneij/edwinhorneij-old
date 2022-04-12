@@ -9,4 +9,8 @@ class Article < ApplicationRecord
 
   has_rich_text :content
 
+  def should_generate_new_friendly_id?
+    title_changed?
+  end
+
 end
