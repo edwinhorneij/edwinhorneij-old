@@ -9,7 +9,7 @@ Rails.application.routes.draw do
 
   resources :artworks
 
-  resources :articles, only: [:index, :show]
+  resources :articles, only: [:show]
 
   resources :contacts, only: [:new, :create]
 
