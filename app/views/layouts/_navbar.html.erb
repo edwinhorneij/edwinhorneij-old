@@ -8,6 +8,21 @@
 
       <ul class="navbar-nav me-auto mb-2 mb-lg-0">
         <li class="nav-item">
+          <%= link_to 'Artwork', artworks_path,
+                      class: "nav-link#{controller_name == 'artworks' ? ' active': nil}",
+                      aria: { current: controller_name == 'artworks' ? 'page': nil }
+          %>
+        </li>
+
+        <li class="nav-item">
+          <%= link_to 'Statement', '/articles/statement',
+                      class: "nav-link#{controller_name == 'articles' ? ' active': nil}",
+                      aria: { current: controller_name == 'articles' ? 'page': nil }
+          %>
+        </li>
+
+
+        <li class="nav-item">
           <%= link_to 'Contact', new_contact_path,
                       class: "nav-link#{controller_name == 'contacts' ? ' active': nil}",
                       aria: { current: controller_name == 'contacts' ? 'page': nil }
