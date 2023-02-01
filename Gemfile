@@ -4,7 +4,7 @@ git_source(:github) { |repo| "https://github.com/#{repo}.git" }
 ruby "3.1.2"
 
 # Bundle edge Rails instead: gem "rails", github: "rails/rails", branch: "main"
-gem 'rails', '~> 7.0.4.1'
+gem "rails", "~> 7.0.4.2"
 
 # The original asset pipeline for Rails [https://github.com/rails/sprockets-rails]
 gem "sprockets-rails"
@@ -52,20 +52,20 @@ gem "bootsnap", require: false
 gem "image_processing", ">= 1.2"
 
 # Authentication and authorization
-gem 'devise'
-gem 'rolify'
+gem "devise"
+gem "rolify"
 
 # Flag records as discarded
-gem 'discard', '~> 1.2'
+gem "discard", "~> 1.2"
 
 # Replace IDs with human-readable slugs in URLs
-gem 'friendly_id', '~> 5.4.0'
+gem "friendly_id", "~> 5.4.0"
 
 # Contact form
-gem 'hcaptcha'
+gem "hcaptcha"
 
 group :production do
-  gem 'passenger', '>= 5.3.2', require: 'phusion_passenger/rack_handler'
+  gem "passenger", ">= 5.3.2", require: "phusion_passenger/rack_handler"
 end
 
 group :development, :test do
@@ -84,13 +84,16 @@ group :development do
   # gem "spring"
 
   gem "capistrano", "~> 3.17", require: false
-  gem 'capistrano-rails', '~> 1.6', require: false
-  gem 'capistrano-rbenv', '~> 2.2', require: false
-  gem 'capistrano-passenger', require: false
+  gem "capistrano-rails", "~> 1.6", require: false
+  gem "capistrano-rbenv", "~> 2.2", require: false
+  gem "capistrano-passenger", require: false
 
   # Required for net-ssh gem to function for deploy, see https://github.com/net-ssh/net-ssh/issues/565
-  gem 'ed25519', '>= 1.2', '< 2.0'
-  gem 'bcrypt_pbkdf', '>= 1.0', '< 2.0'
+  gem "ed25519", ">= 1.2", "< 2.0"
+  gem "bcrypt_pbkdf", ">= 1.0", "< 2.0"
+
+  # Rubocop
+  gem "standard"
 end
 
 group :test do
