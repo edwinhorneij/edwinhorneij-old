@@ -2,7 +2,8 @@
 lock "~> 3.17.0"
 
 set :application, "edwinhorneij"
-set :repo_url, "https://github.com/edwinhorneij/edwinhorneij"
+set :repo_url, "git@github.com:edwinhorneij/edwinhorneij.git"
+    # "https://github.com/edwinhorneij/edwinhorneij"
 
 # Default branch is :master
 # ask :branch, `git rev-parse --abbrev-ref HEAD`.chomp
