@@ -7,7 +7,7 @@ ruby "3.1.4"
 gem "rails", "~> 7.0.4.3"
 
 # Upgrade Nokogiri to remediate vulnerability
-gem "nokogiri", ">= 1.14.3"
+# gem "nokogiri", ">= 1.14.3"
 
 # The original asset pipeline for Rails [https://github.com/rails/sprockets-rails]
 gem "sprockets-rails"
