@@ -3,6 +3,8 @@
 <%= content_tag :div, class: 'row mt-5' do %>
   <%= content_tag :div, class: 'col' do %>
 
+    <% if @artwork %>
+
     <% if @artwork.artwork_images.any? %>
       <%= content_tag :div, class: 'mb-3' do %>
         <%= image_tag(@artwork.artwork_images.first.image_file.variant(resize_to_limit: [800, 800]).processed) %>
@@ -12,6 +14,12 @@
     <h2><span class="title"><%= @artwork.title %></span>, <%= @artwork.creation_date %></h2>
     <p><%= @artwork.media %>, <%= @artwork.dimensions %></p>
     <p><%= @artwork.notes %></p>
+
+      <% else %>
+
+      <h2><span class="title">No artworks available</h2>
+
+      <% end %>
 
   <% end %>
 <% end %>

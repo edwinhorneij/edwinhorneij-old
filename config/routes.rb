@@ -1,11 +1,8 @@
 Rails.application.routes.draw do
+
   devise_for :users
-  # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
-  # Defines the root path route ("/")
-  # root "articles#index"
-
-  root 'artworks#index'
+  root "artworks#show"
 
   resources :artworks
 
@@ -20,7 +17,7 @@ Rails.application.routes.draw do
       patch :reactivate, on: :member
     end
 
-    root 'artworks#index'
+    root "artworks#index"
 
     resources :artworks, concerns: :deactivatable do
       resources :artwork_images, concerns: :deactivatable

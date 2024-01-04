@@ -6,12 +6,17 @@ class ArtworksController < BaseController
     @artworks = Artwork.kept
   end
 
-  def show; end
+  def show
+  end
 
   private
 
   def set_artwork
-    @artwork = Artwork.friendly.find(params[:id])
+    @artwork = if params[:id].present?
+      Artwork.friendly.find(params[:id])
+    else
+      Artwork.kept.first
+    end
   end
 
 end
