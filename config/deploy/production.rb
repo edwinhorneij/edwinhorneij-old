@@ -63,4 +63,5 @@ server "143.198.50.98", user: "rails", roles: %w{app db web}
 
 set :branch, "main"
 
+# https://stackoverflow.com/questions/33414502/capistrano-bundler-how-to-make-it-verbose#answer-33415098
 set :bundle_flags, "--deployment"
