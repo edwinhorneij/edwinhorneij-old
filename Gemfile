@@ -6,7 +6,7 @@ ruby "3.1.4"
 # Bundle edge Rails instead: gem "rails", github: "rails/rails", branch: "main"
 # As of 2024-02-06 Passenger is incompatible with apps using Rails 7.1
 # https://github.com/phusion/passenger/pull/2507
-gem "rails", "~> 7.0.7.2"
+gem "rails", "~> 7.0.8"
 
 # The original asset pipeline for Rails [https://github.com/rails/sprockets-rails]
 gem "sprockets-rails"
