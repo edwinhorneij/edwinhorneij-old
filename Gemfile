@@ -1,14 +1,12 @@
 source "https://rubygems.org"
 git_source(:github) { |repo| "https://github.com/#{repo}.git" }
 
-ruby "3.2.4"
-# ruby "3.3.5"
+ruby "3.3.5"
+
+gem "dotenv", require: "dotenv/load", groups: [:development, :test]
 
 # Bundle edge Rails instead: gem "rails", github: "rails/rails", branch: "main"
-# As of 2024-02-06 Passenger is incompatible with apps using Rails 7.1
-# https://github.com/phusion/passenger/pull/2507
-gem "rails", "~> 7.0.8"
-# gem "rails", "~> 7.1.4"
+gem "rails", "~> 7.2", ">= 7.2.1"
 
 # The original asset pipeline for Rails [https://github.com/rails/sprockets-rails]
 gem "sprockets-rails"
@@ -68,12 +66,6 @@ gem "friendly_id", "~> 5.4.0"
 # Contact form
 gem "hcaptcha"
 
-group :production do
-  # As of 2024-02-06 Passenger is incompatible with apps using Rails 7.1
-  gem "passenger", ">= 5.3.2", require: "phusion_passenger/rack_handler"
-  # gem "passenger", ">= 6.0.23", require: "phusion_passenger/rack_handler"
-end
-
 group :development, :test do
   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem
   gem "debug", platforms: %i[ mri mingw x64_mingw ]
@@ -88,15 +80,6 @@ group :development do
 
   # Speed up commands on slow machines / big apps [https://github.com/rails/spring]
   # gem "spring"
-
-  gem "capistrano", "~> 3.17", require: false
-  gem "capistrano-rails", "~> 1.6", require: false
-  gem "capistrano-rbenv", "~> 2.2", require: false
-  gem "capistrano-passenger", require: false
-
-  # Required for net-ssh gem to function for deploy, see https://github.com/net-ssh/net-ssh/issues/565
-  gem "ed25519", ">= 1.2", "< 2.0"
-  gem "bcrypt_pbkdf", ">= 1.0", "< 2.0"
 
   # Rubocop
   gem "standard"
