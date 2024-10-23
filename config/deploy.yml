@@ -84,7 +84,7 @@ accessories:
     port: 5432
     env:
       clear:
-        POSTGRES_USER: "rails"
+        POSTGRES_USER: "root"
         POSTGRES_DB: "edwinhorneij"
       secret:
         - POSTGRES_PASSWORD
