@@ -83,4 +83,4 @@ production:
   <<: *default
   database: edwinhorneij
   username: rails
-  password: <%= ENV["DATABASE_PASSWORD"] %>
+  password: <%= ENV["POSTGRES_PASSWORD"] %>
