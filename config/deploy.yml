@@ -41,7 +41,7 @@ builder:
 #
 env:
   clear:
-    DB_HOST: 137.184.84.102
+    DB_HOST: edwinhorneij-db
   secret:
    - RAILS_MASTER_KEY
    - KAMAL_REGISTRY_PASSWORD
