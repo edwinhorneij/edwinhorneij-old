@@ -81,6 +81,7 @@ test:
 #
 production:
   <<: *default
-  database: edwinhorneij
-  username: root
-  password: <%= ENV["POSTGRES_PASSWORD"] %>
+  url: <%= ENV["DATABASE_URL"] %>
+#  database: edwinhorneij
+#  username: root
+#  password: <%#= ENV["POSTGRES_PASSWORD"] %>
