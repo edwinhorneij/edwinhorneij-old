@@ -42,6 +42,7 @@ builder:
 env:
   clear:
     DB_HOST: edwinhorneij-db
+    POSTGRES_USER: root
   secret:
    - RAILS_MASTER_KEY
    - KAMAL_REGISTRY_PASSWORD

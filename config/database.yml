@@ -83,5 +83,5 @@ production:
   <<: *default
   host: edwinhorneij-db
   database: edwinhorneij
-  username: <%= ENV["POSTGRES_USER"] %>
+  username: root
   password: <%= ENV["POSTGRES_PASSWORD"] %>
