@@ -16,14 +16,7 @@ const setDeleteAlert = function() {
     });
 }
 
-window.addEventListener('turbo:render', () => {
-    console.log('turbo:render');
-    setTimeout(hideAlert, 3000);
-    setDeleteAlert();
-});
-
-window.addEventListener('load', () => {
-    console.log('load');
+$(document).on("ready turbo:load", function() {
     setTimeout(hideAlert, 3000);
     setDeleteAlert();
 });
