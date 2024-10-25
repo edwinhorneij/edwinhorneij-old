@@ -17,6 +17,7 @@ const setDeleteAlert = function() {
 }
 
 $(document).on("ready turbo:load", function() {
+    console.log("ready or turbo:load event fired");
     setTimeout(hideAlert, 3000);
     setDeleteAlert();
 });
