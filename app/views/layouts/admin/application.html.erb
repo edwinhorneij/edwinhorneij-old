@@ -8,13 +8,13 @@
 
     <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
     <%= javascript_include_tag "application", "data-turbo-track": "reload", defer: true %>
-    <%= favicon_link_tag asset_path('favicon.ico'), rel: 'icon', type: 'image/x-icon' %>
+    <%= favicon_link_tag asset_path("favicon.ico"), rel: "icon", type: "image/x-icon" %>
   </head>
 
   <body id="admin">
-    <%= render 'layouts/admin/navbar' %>
+    <%= render "layouts/admin/navbar" %>
 
-    <%= content_tag :main, class: 'container-fluid mt-5 px-5' do %>
+    <%= content_tag :main, class: "container-fluid mt-5 px-5" do %>
       <%= yield %>
     <% end %>
 

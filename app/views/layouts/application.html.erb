@@ -8,16 +8,16 @@
 
     <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
     <%= javascript_include_tag "application", "data-turbo-track": "reload", defer: true %>
-    <%= favicon_link_tag asset_path('favicon.ico'), rel: 'icon', type: 'image/x-icon' %>
+    <%= favicon_link_tag asset_path("favicon.ico"), rel: "icon", type: "image/x-icon" %>
   </head>
 
   <body>
-  <%= render 'layouts/navbar' %>
+  <%= render "layouts/navbar" %>
 
-  <%= content_tag :main, class: 'container-fluid p-5' do %>
+  <%= content_tag :main, class: "container-fluid p-5" do %>
 
-    <%= content_tag :div, id: 'flash-container' do %>
-      <%= render partial: 'shared/flash' %>
+    <%= content_tag :div, id: "flash-container" do %>
+      <%= render partial: "shared/flash" %>
     <% end %>
 
     <%= yield %>
@@ -26,4 +26,3 @@
 
   </body>
 </html>
-<!-- <%= ENV["TEST_VAR_EDWIN"] %> -->
