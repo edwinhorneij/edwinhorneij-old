@@ -53,6 +53,8 @@ env:
 #
 #aliases:
 # shell: app exec --interactive --reuse "bash"
+aliases:
+  console: app exec --reuse -i "bin/rails console"
 
 # Use a different ssh user than root
 #
