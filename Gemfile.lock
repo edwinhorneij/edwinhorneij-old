@@ -186,6 +186,11 @@ GEM
       ast (~> 2.4.1)
       racc
     pg (1.5.8)
+    propshaft (1.1.0)
+      actionpack (>= 7.0.0)
+      activesupport (>= 7.0.0)
+      rack
+      railties (>= 7.0.0)
     psych (5.1.2)
       stringio
     public_suffix (6.0.1)
@@ -269,13 +274,6 @@ GEM
       rexml (~> 3.2, >= 3.2.5)
       rubyzip (>= 1.2.2, < 3.0)
       websocket (~> 1.0)
-    sprockets (4.2.1)
-      concurrent-ruby (~> 1.0)
-      rack (>= 2.2.4, < 4)
-    sprockets-rails (3.5.2)
-      actionpack (>= 6.1)
-      activesupport (>= 6.1)
-      sprockets (>= 3.0.0)
     standard (1.41.1)
       language_server-protocol (~> 3.17.0.2)
       lint_roller (~> 1.0)
@@ -346,12 +344,12 @@ DEPENDENCIES
   jbuilder
   jsbundling-rails
   pg (~> 1.1)
+  propshaft (~> 1.1)
   puma (>= 5.6.4)
   rails (~> 7.2, >= 7.2.1)
   redis (~> 4.0)
   rolify
   selenium-webdriver
-  sprockets-rails
   standard
   stimulus-rails
   turbo-rails
