@@ -80,8 +80,21 @@ test:
 # for a full overview on how database connection configuration can be specified.
 #
 production:
-  <<: *default
-  host: edwinhorneij-db
-  database: edwinhorneij
-  username: root
-  password: <%= ENV["POSTGRES_PASSWORD"] %>
+  primary: &primary_production
+    <<: *default
+    host: edwinhorneij-db
+    database: edwinhorneij
+    username: root
+    password: <%= ENV["POSTGRES_PASSWORD"] %>
+  cache:
+    <<: *primary_production
+    database: edwinhorneij_cache
+    migrations_paths: db/cache_migrate
+  queue:
+    <<: *primary_production
+    database: edwinhorneij_queue
+    migrations_paths: db/queue_migrate
+  cable:
+    <<: *primary_production
+    database: edwinhorneij_cable
+    migrations_paths: db/cable_migrate
