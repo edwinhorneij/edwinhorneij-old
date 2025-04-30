@@ -4,8 +4,6 @@
 #   gem install pg
 # On macOS with Homebrew:
 #   gem install pg -- --with-pg-config=/usr/local/bin/pg_config
-# On macOS with MacPorts:
-#   gem install pg -- --with-pg-config=/opt/local/lib/postgresql84/bin/pg_config
 # On Windows:
 #   gem install pg
 #       Choose the win32 build.
@@ -21,6 +19,7 @@ default: &default
   # https://guides.rubyonrails.org/configuring.html#database-pooling
   pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
 
+
 development:
   <<: *default
   database: edwinhorneij_development
@@ -29,7 +28,7 @@ development:
   # To create additional roles in PostgreSQL see `$ createuser --help`.
   # When left blank, PostgreSQL will use the default role. This is
   # the same name as the operating system user running Rails.
-  #username: edwin
+  #username: edwinhorneij
 
   # The password associated with the PostgreSQL role (username).
   #password:
@@ -74,7 +73,7 @@ test:
 # URL environment variable explicitly:
 #
 #   production:
-#     url: <%#= ENV["MY_APP_DATABASE_URL"] %>
+#     url: <%= ENV["MY_APP_DATABASE_URL"] %>
 #
 # Read https://guides.rubyonrails.org/configuring.html#configuring-a-database
 # for a full overview on how database connection configuration can be specified.
@@ -83,18 +82,18 @@ production:
   primary: &primary_production
     <<: *default
     host: edwinhorneij-db
-    database: edwinhorneij
+    database: edwinhorneij_production
     username: root
     password: <%= ENV["POSTGRES_PASSWORD"] %>
   cache:
     <<: *primary_production
-    database: edwinhorneij_cache
+    database: edwinhorneij_production_cache
     migrations_paths: db/cache_migrate
   queue:
     <<: *primary_production
-    database: edwinhorneij_queue
+    database: edwinhorneij_production_queue
     migrations_paths: db/queue_migrate
   cable:
     <<: *primary_production
-    database: edwinhorneij_cable
+    database: edwinhorneij_production_cable
     migrations_paths: db/cable_migrate

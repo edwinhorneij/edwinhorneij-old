@@ -104,11 +104,11 @@ accessories:
     env:
       clear:
         POSTGRES_USER: "root"
-        POSTGRES_DB: "edwinhorneij"
+        POSTGRES_DB: "edwinhorneij_production"
       secret:
         - POSTGRES_PASSWORD
     files:
-      - config/init.sql:/docker-entrypoint-initdb.d/setup.sql
+      - db/production_setup.sql:/docker-entrypoint-initdb.d/setup.sql
     directories:
       - data:/var/lib/postgresql/data
 #   redis:
