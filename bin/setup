@@ -1,9 +1,7 @@
 #!/usr/bin/env ruby
 require "fileutils"
 
-# Path to your application root.
 APP_ROOT = File.expand_path("..", __dir__)
-APP_NAME = "edwinhorneij"
 
 def system!(*args)
   system(*args, exception: true)
